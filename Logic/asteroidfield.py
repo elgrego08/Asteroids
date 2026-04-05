@@ -1,7 +1,7 @@
 import pygame
 import random
-from asteroid import Asteroid
-from constants import *
+from Sprites.asteroid import Asteroid
+from Logic.constants import *
 
 class AsteroidField(pygame.sprite.Sprite):
     edges = [
@@ -30,6 +30,8 @@ class AsteroidField(pygame.sprite.Sprite):
     def __init__(self):
         pygame.sprite.Sprite.__init__(self, self.containers)
         self.spawn_timer = 0.0
+        self.diffulty_timer = 0.0
+        self.asteroid_spawn_rate = ASTEROID_SPAWN_RATE_SECONDS
 
     def spawn(self, radius, position, velocity):
         asteroid = Asteroid(position.x, position.y, radius)
@@ -37,7 +39,13 @@ class AsteroidField(pygame.sprite.Sprite):
 
     def update(self, dt):
         self.spawn_timer += dt
-        if self.spawn_timer > ASTEROID_SPAWN_RATE_SECONDS:
+        self.diffulty_timer += dt
+
+        if self.diffulty_timer > 30:
+            self.asteroid_spawn_rate *= 0.9
+            self.diffulty_timer = 0
+
+        if self.spawn_timer > self.asteroid_spawn_rate:
             self.spawn_timer = 0
 
             # spawn a new asteroid at a random edge

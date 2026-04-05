@@ -1,6 +1,6 @@
 import pygame
-from circleshape import CircleShape
-from constants import LINE_WIDTH, SHOT_RADIUS
+from Sprites.circleshape import CircleShape
+from Logic.constants import LINE_WIDTH, SHOT_RADIUS
 
 class Shot(CircleShape):
     def __init__(self, x, y, radius):
